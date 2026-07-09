@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créer avec l'IA générative d'image — Midjourney, Firefly, Nano Banana 2 | Créathèque</title>
+<meta name="description" content="Formation professionnelle 3 jours : maîtriser Midjourney, Firefly et Nano Banana 2 pour photographes et graphistes. Formation Créathèque, Paris.">
+<style>
+  :root {
+    --bleu-profond: #0E4C74;
+    --bleu-moyen: #3D7BA4;
+    --bleu-clair: #A3BFCB;
+    --blanc-glace: #EFF3F6;
+    --encre: #1A1A1A;
+    --gris-neutre: #6B6B6B;
+    --bordure: #D6DEE3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: var(--blanc-glace);
+    color: var(--encre);
+    line-height: 1.3;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { max-width: 100%; display: block; }
+
+  a { color: var(--bleu-profond); }
+
+  .conteneur {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.3cm;
+  }
+
+  /* ===== HEADER ===== */
+  header.en-tete {
+    background: var(--bleu-profond);
+    color: #FFFFFF;
+    padding: 0.9cm 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .en-tete-contenu {
+    display: flex;
+    align-items: center;
+    gap: 0.6cm;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .en-tete-logo {
+    background: #FFFFFF;
+    border-radius: 0.12in;
+    padding: 0.35cm 0.5cm;
+    flex-shrink: 0;
+  }
+
+  .en-tete-logo img { width: 160px; height: auto; }
+
+  .en-tete-textes h1 {
+    font-weight: 700;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    text-transform: uppercase;
+    margin-bottom: 0.2cm;
+  }
+
+  .en-tete-textes p {
+    font-size: 1rem;
+    color: var(--bleu-clair);
+    font-weight: 400;
+  }
+
+  .motif-ondule {
+    position: absolute;
+    bottom: -1px;
+    right: 0;
+    width: 55%;
+    max-width: 500px;
+    opacity: 0.4;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .badge-infos {
+    display: flex;
+    gap: 0.4cm;
+    flex-wrap: wrap;
+    margin-top: 0.6cm;
+    position: relative;
+    z-index: 2;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 0.12in;
+    padding: 0.2cm 0.5cm;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* ===== SECTIONS GÉNÉRALES ===== */
+  main section {
+    padding: 0.8cm 0;
+  }
+
+  main section + section {
+    border-top: 1px solid var(--bordure);
+  }
+
+  h2.titre-section {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bleu-profond);
+    margin-bottom: 0.5cm;
+  }
+
+  p.chapo {
+    font-size: 1rem;
+    max-width: 70ch;
+    margin-bottom: 0.5cm;
+  }
+
+  /* ===== PRÉSENTATION ===== */
+  .grille-objectifs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.4cm;
+    margin-top: 0.5cm;
+  }
+
+  .carte-objectif {
+    background: #FFFFFF;
+    border-radius: 0.12in;
+    padding: 0.5cm;
+    border: 1px solid var(--bordure);
+  }
+
+  .carte-objectif .icone {
+    width: 0.95in;
+    height: 0.95in;
+    background: var(--bleu-profond);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.3cm;
+  }
+
+  .carte-objectif .icone svg { width: 22px; height: 22px; fill: #FFFFFF; }
+
+  .carte-objectif h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.2cm;
+  }
+
+  .carte-objectif p {
+    font-size: 0.85rem;
+    color: var(--gris-neutre);
+  }
+
+  /* ===== PUBLIC / PRÉREQUIS ===== */
+  .deux-colonnes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6cm;
+  }
+
+  @media (max-width: 640px) {
+    .deux-colonnes { grid-template-columns: 1fr; }
+  }
+
+  .bloc-info h3 {
+    font-size: 1.05rem;
+    color: var(--bleu-profond);
+    margin-bottom: 0.3cm;
+  }
+
+  .bloc-info ul {
+    list-style: none;
+  }
+
+  .bloc-info li {
+    padding-left: 1.2em;
+    position: relative;
+    margin-bottom: 0.25cm;
+    font-size: 0.9rem;
+  }
+
+  .bloc-info li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 6px;
+    height: 6px;
+    background: var(--bleu-moyen);
+    border-radius: 50%;
+  }
+
+  /* ===== ACCORDÉON PROGRAMME ===== */
+  .accordeon-jour {
+    background: #FFFFFF;
+    border: 1px solid var(--bordure);
+    border-radius: 0.12in;
+    margin-bottom: 0.35cm;
+    overflow: hidden;
+  }
+
+  .accordeon-entete {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 0.5cm 0.6cm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .accordeon-entete:focus-visible {
+    outline: 3px solid var(--bleu-moyen);
+    outline-offset: -3px;
+  }
+
+  .accordeon-titre-groupe {
+    display: flex;
+    align-items: center;
+    gap: 0.4cm;
+  }
+
+  .accordeon-numero {
+    background: var(--bleu-profond);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.85rem;
+    width: 0.55in;
+    height: 0.55in;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .accordeon-entete h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--encre);
+  }
+
+  .accordeon-entete .sous-titre-jour {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--gris-neutre);
+    margin-top: 0.1cm;
+  }
+
+  .accordeon-chevron {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+    stroke: var(--bleu-profond);
+  }
+
+  .accordeon-entete[aria-expanded="true"] .accordeon-chevron {
+    transform: rotate(180deg);
+  }
+
+  .accordeon-panneau {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .accordeon-panneau-interieur {
+    padding: 0 0.6cm 0.6cm 0.6cm;
+  }
+
+  table.programme-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-top: 0.2cm;
+  }
+
+  table.programme-table th {
+    background: var(--bleu-profond);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 0.25cm 0.3cm;
+    font-weight: 700;
+  }
+
+  table.programme-table td {
+    padding: 0.25cm 0.3cm;
+    border-bottom: 1px solid var(--bordure);
+    vertical-align: top;
+  }
+
+  table.programme-table tr:nth-child(even) td {
+    background: var(--blanc-glace);
+  }
+
+  table.programme-table td.duree {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--bleu-profond);
+  }
+
+  /* ===== CARTE ===== */
+  .carte-conteneur {
+    border-radius: 0.12in;
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+  }
+
+  .carte-conteneur iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    display: block;
+  }
+
+  /* ===== VISUEL THÉMATIQUE ===== */
+  .visuel-theme {
+    position: relative;
+    border-radius: 0.12in;
+    overflow: hidden;
+  }
+
+  .visuel-theme img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+  }
+
+  .visuel-theme::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--bleu-profond);
+    opacity: 0.2;
+  }
+
+  /* ===== FOOTER ===== */
+  footer.pied-page {
+    background: var(--bleu-profond);
+    color: #FFFFFF;
+    padding: 0.8cm 0;
+    margin-top: 0.5cm;
+  }
+
+  .pied-grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6cm;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    .pied-grille { grid-template-columns: 1fr; }
+  }
+
+  .pied-page h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.3cm;
+    color: var(--bleu-clair);
+  }
+
+  .pied-page a { color: #FFFFFF; text-decoration: underline; }
+
+  .pied-mentions {
+    margin-top: 0.6cm;
+    padding-top: 0.4cm;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.75rem;
+    color: var(--bleu-clair);
+  }
+
+  /* Accessibilité : focus visible partout */
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--bleu-moyen);
+    outline-offset: 2px;
+  }
+
+  /* Respect des préférences de mouvement réduit */
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="en-tete">
+  <div class="conteneur en-tete-contenu">
+    <div class="en-tete-logo">
+      <img src="logo.svg" alt="Logo Créathèque">
+    </div>
+    <div class="en-tete-textes">
+      <h1>Créer avec l'IA générative d'image</h1>
+      <p>Midjourney · Firefly · Nano Banana 2 — Transformez votre expertise Adobe en avantage concurrentiel</p>
+    </div>
+  </div>
+  <div class="conteneur">
+    <div class="badge-infos">
+      <span class="badge">3 jours — 21 heures</span>
+      <span class="badge">09 juillet 2026</span>
+      <span class="badge">Paris — Place d'Italie</span>
+    </div>
+  </div>
+  <svg class="motif-ondule" viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,120 C100,180 150,60 260,100 C370,140 420,40 500,90 L500,200 L0,200 Z" fill="#FFFFFF"/>
+  </svg>
+</header>
+
+<main>
+  <div class="conteneur">
+
+    <section id="presentation" aria-labelledby="titre-presentation">
+      <h2 class="titre-section" id="titre-presentation">Présentation de la formation</h2>
+      <p class="chapo">
+        Vos clients voient passer des visuels générés par intelligence artificielle tous les jours. Certains se demandent pourquoi payer un professionnel. La réponse : maîtriser ces outils mieux que quiconque. Votre œil de photographe et votre pratique de la création graphique sont précisément ce qui manque à ceux qui se contentent de générer des images.
+      </p>
+      <p class="chapo">
+        En trois jours, cette formation transforme votre expertise Adobe en avantage concurrentiel décisif : Midjourney pour la direction artistique, Firefly au cœur de Photoshop et Illustrator, Nano Banana 2 pour la cohérence des séries et la retouche générative de pointe — intégrés dans votre chaîne de production existante, sans la bouleverser.
+      </p>
+
+      <h3 style="font-size:1.05rem; color:var(--bleu-profond); margin:0.6cm 0 0.3cm;">Objectifs pédagogiques</h3>
+      <div class="grille-objectifs">
+        <div class="carte-objectif">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Choisir le bon outil</h3>
+          <p>Midjourney, Firefly ou Nano Banana 2 selon qualité, coût, délai et droits d'usage.</p>
+        </div>
+        <div class="carte-objectif">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M9 9h6v6H9z"/></svg>
+          </div>
+          <h3>Structurer des requêtes</h3>
+          <p>Produire des visuels conformes à un cahier des charges en itérations maîtrisées.</p>
+        </div>
+        <div class="carte-objectif">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>Séries cohérentes</h3>
+          <p>Personnages, décors et identité de marque pour vos campagnes multi-supports.</p>
+        </div>
+        <div class="carte-objectif">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" stroke="#FFFFFF" stroke-width="2"/></svg>
+          </div>
+          <h3>Retouche générative</h3>
+          <p>Intégrer Firefly et Nano Banana 2 dans votre flux Photoshop existant.</p>
+        </div>
+        <div class="carte-objectif">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h3>Cadre juridique</h3>
+          <p>Sécuriser l'usage commercial : droits d'auteur, propriété intellectuelle.</p>
+        </div>
+        <div class="carte-objectif">
+          <div class="icone">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18" stroke="#FFFFFF" stroke-width="2" fill="none"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+          </div>
+          <h3>Argument commercial</h3>
+          <p>Repositionner votre offre en intégrant l'IA générative face à vos clients.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="public" aria-labelledby="titre-public">
+      <h2 class="titre-section" id="titre-public">Public et prérequis</h2>
+      <div class="deux-colonnes">
+        <div class="bloc-info">
+          <h3>Public visé</h3>
+          <p style="font-size:0.9rem;">Photographes et graphistes indépendants, créatifs, chargés de communication visuelle, professionnels de l'image souhaitant intégrer l'IA générative dans leur pratique commerciale.</p>
+        </div>
+        <div class="bloc-info">
+          <h3>Prérequis</h3>
+          <ul>
+            <li>Pratique professionnelle de la retouche ou création graphique (Photoshop indispensable)</li>
+            <li>Culture de l'image : composition, lumière, colorimétrie</li>
+            <li>Abonnement Magnific Premium actif au jour 1</li>
+            <li>Aucune expérience préalable de l'IA générative exigée</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="programme" aria-labelledby="titre-programme">
+      <h2 class="titre-section" id="titre-programme">Programme détaillé</h2>
+      <p class="chapo">Trois journées de 7 heures. Cliquez sur chaque jour pour dérouler le détail des séquences.</p>
+
+      <div class="accordeon-jour">
+        <button class="accordeon-entete" aria-expanded="false" aria-controls="panneau-jour1" id="entete-jour1">
+          <span class="accordeon-titre-groupe">
+            <span class="accordeon-numero" aria-hidden="true">J1</span>
+            <span>
+              <h3>Fondamentaux et Midjourney</h3>
+              <span class="sous-titre-jour">Positionnement des outils, anatomie d'une requête, séries cohérentes</span>
+            </span>
+          </span>
+          <svg class="accordeon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordeon-panneau" id="panneau-jour1" role="region" aria-labelledby="entete-jour1">
+          <div class="accordeon-panneau-interieur">
+            <table class="programme-table">
+              <thead><tr><th scope="col">Séquence</th><th scope="col">Durée</th><th scope="col">Objectif</th></tr></thead>
+              <tbody>
+                <tr><td>Introduction</td><td class="duree">20 min</td><td>Créer la relation, relier la formation à l'enjeu de fidélisation client</td></tr>
+                <tr><td>Positionnement croisé des trois outils</td><td class="duree">1 h 30</td><td>Situer Midjourney, Firefly et Nano Banana 2 face à des cas clients réels</td></tr>
+                <tr><td>Anatomie d'une requête Midjourney</td><td class="duree">1 h 30</td><td>Structurer une requête : sujet, style, composition, paramètres</td></tr>
+                <tr><td>Midjourney avancé</td><td class="duree">1 h 45</td><td>Produire des séries cohérentes sur ses propres photographies</td></tr>
+                <tr><td>Défi créatif chronométré</td><td class="duree">1 h 15</td><td>Mobiliser les acquis sur un cahier des charges client tiré au sort</td></tr>
+                <tr><td>Clôture du jour 1</td><td class="duree">15 min</td><td>Ancrer les acquis de la journée</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordeon-jour">
+        <button class="accordeon-entete" aria-expanded="false" aria-controls="panneau-jour2" id="entete-jour2">
+          <span class="accordeon-titre-groupe">
+            <span class="accordeon-numero" aria-hidden="true">J2</span>
+            <span>
+              <h3>Firefly dans l'écosystème Adobe et Nano Banana 2</h3>
+              <span class="sous-titre-jour">Photoshop génératif, Illustrator vectoriel, prise en main de Nano Banana 2</span>
+            </span>
+          </span>
+          <svg class="accordeon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordeon-panneau" id="panneau-jour2" role="region" aria-labelledby="entete-jour2">
+          <div class="accordeon-panneau-interieur">
+            <table class="programme-table">
+              <thead><tr><th scope="col">Séquence</th><th scope="col">Durée</th><th scope="col">Objectif</th></tr></thead>
+              <tbody>
+                <tr><td>Réactivation ludique</td><td class="duree">15 min</td><td>Consolider les acquis du jour 1</td></tr>
+                <tr><td>Firefly dans Photoshop</td><td class="duree">1 h 30</td><td>Remplissage génératif, extension d'image, suppression d'objets</td></tr>
+                <tr><td>Firefly dans Illustrator</td><td class="duree">1 h 30</td><td>Recoloration, texte vectorisé, motifs génératifs</td></tr>
+                <tr><td>Prise en main de Nano Banana 2</td><td class="duree">1 h 45</td><td>Naviguer en autonomie : interface, générateur, éditeur d'images</td></tr>
+                <tr><td>Retouche générative Nano Banana 2</td><td class="duree">1 h 15</td><td>Restaurer, coloriser, reconstruire des éléments manquants</td></tr>
+                <tr><td>Clôture du jour 2</td><td class="duree">15 min</td><td>Ancrer les acquis, préparer le jour 3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordeon-jour">
+        <button class="accordeon-entete" aria-expanded="false" aria-controls="panneau-jour3" id="entete-jour3">
+          <span class="accordeon-titre-groupe">
+            <span class="accordeon-numero" aria-hidden="true">J3</span>
+            <span>
+              <h3>Cohérence, spécialisations, intégration et stratégie</h3>
+              <span class="sous-titre-jour">Déclinaisons de marque, cadre juridique, projet de synthèse</span>
+            </span>
+          </span>
+          <svg class="accordeon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordeon-panneau" id="panneau-jour3" role="region" aria-labelledby="entete-jour3">
+          <div class="accordeon-panneau-interieur">
+            <table class="programme-table">
+              <thead><tr><th scope="col">Séquence</th><th scope="col">Durée</th><th scope="col">Objectif</th></tr></thead>
+              <tbody>
+                <tr><td>Réactivation</td><td class="duree">15 min</td><td>Consolider les jours 1 et 2</td></tr>
+                <tr><td>Cohérence visuelle et déclinaisons</td><td class="duree">1 h 30</td><td>Séries multi-images cohérentes : personnage, décor, marque</td></tr>
+                <tr><td>Spécialisations métier</td><td class="duree">1 h 30</td><td>Appliquer les acquis à sa spécialité dominante</td></tr>
+                <tr><td>Intégration en chaîne de production</td><td class="duree">1 h</td><td>Positionner les outils dans son propre flux de travail</td></tr>
+                <tr><td>Cadre éthique et juridique</td><td class="duree">45 min</td><td>Sécuriser juridiquement ses livrables</td></tr>
+                <tr><td>Projet de synthèse</td><td class="duree">1 h 15</td><td>Répondre à un appel d'offres client fictif, argumentaire oral</td></tr>
+                <tr><td>Conclusion</td><td class="duree">15 min</td><td>Évaluation à chaud, identification d'un apprentissage clé</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lieu" aria-labelledby="titre-lieu">
+      <h2 class="titre-section" id="titre-lieu">Lieu de formation</h2>
+      <p class="chapo">09 juillet 2026 — Paris, secteur Place d'Italie (13e arrondissement)</p>
+      <div class="carte-conteneur">
+        <iframe
+          src="https://www.google.com/maps?q=Place+d%27Italie,+Paris&output=embed"
+          title="Carte Google Maps — Place d'Italie, Paris"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+
+    <section id="visuel" aria-labelledby="titre-visuel">
+      <h2 class="titre-section" id="titre-visuel" style="position:absolute; width:1px; height:1px; overflow:hidden;">Illustration thématique</h2>
+      <div class="visuel-theme" role="img" aria-label="Bandeau visuel évoquant la création d'images par intelligence artificielle générative, dans les tons bleus de la charte Créathèque">
+        <svg viewBox="0 0 1000 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%; height:280px; display:block;">
+          <defs>
+            <linearGradient id="degradeVisuel" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0E4C74"/>
+              <stop offset="100%" stop-color="#3D7BA4"/>
+            </linearGradient>
+          </defs>
+          <rect width="1000" height="280" fill="url(#degradeVisuel)"/>
+          <circle cx="150" cy="90" r="3" fill="#A3BFCB" opacity="0.6"/>
+          <circle cx="300" cy="60" r="3" fill="#A3BFCB" opacity="0.6"/>
+          <circle cx="420" cy="140" r="3" fill="#A3BFCB" opacity="0.6"/>
+          <circle cx="600" cy="70" r="3" fill="#A3BFCB" opacity="0.6"/>
+          <circle cx="750" cy="120" r="3" fill="#A3BFCB" opacity="0.6"/>
+          <circle cx="880" cy="80" r="3" fill="#A3BFCB" opacity="0.6"/>
+          <circle cx="200" cy="200" r="3" fill="#A3BFCB" opacity="0.5"/>
+          <circle cx="500" cy="210" r="3" fill="#A3BFCB" opacity="0.5"/>
+          <circle cx="820" cy="200" r="3" fill="#A3BFCB" opacity="0.5"/>
+          <line x1="150" y1="90" x2="300" y2="60" stroke="#EFF3F6" stroke-width="1" opacity="0.35"/>
+          <line x1="300" y1="60" x2="420" y2="140" stroke="#EFF3F6" stroke-width="1" opacity="0.35"/>
+          <line x1="420" y1="140" x2="600" y2="70" stroke="#EFF3F6" stroke-width="1" opacity="0.35"/>
+          <line x1="600" y1="70" x2="750" y2="120" stroke="#EFF3F6" stroke-width="1" opacity="0.35"/>
+          <line x1="750" y1="120" x2="880" y2="80" stroke="#EFF3F6" stroke-width="1" opacity="0.35"/>
+          <line x1="200" y1="200" x2="420" y2="140" stroke="#EFF3F6" stroke-width="1" opacity="0.3"/>
+          <line x1="500" y1="210" x2="600" y2="70" stroke="#EFF3F6" stroke-width="1" opacity="0.3"/>
+          <line x1="820" y1="200" x2="750" y2="120" stroke="#EFF3F6" stroke-width="1" opacity="0.3"/>
+          <path d="M0,220 C150,260 250,180 400,210 C550,240 650,160 800,200 C900,225 950,190 1000,210 L1000,280 L0,280 Z" fill="#FFFFFF" opacity="0.12"/>
+        </svg>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="pied-page">
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div class="pied-page">
+        <h3>Contact formateur</h3>
+        <p>Loïc Lequesne — Créathèque</p>
+        <p><a href="mailto:contact@creatheque.fr">contact@creatheque.fr</a></p>
+      </div>
+      <div class="pied-page">
+        <h3>Accessibilité et handicap</h3>
+        <p><a href="https://creatheque.fr/accessibilite">Politique d'inclusion et de gestion du handicap</a></p>
+      </div>
+    </div>
+    <div class="pied-mentions conteneur" style="padding:0;">
+      Créathèque — Organisme de formation certifié Qualiopi
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.accordeon-entete').forEach(function(bouton) {
+    bouton.addEventListener('click', function() {
+      var etendu = bouton.getAttribute('aria-expanded') === 'true';
+      var panneau = document.getElementById(bouton.getAttribute('aria-controls'));
+      bouton.setAttribute('aria-expanded', String(!etendu));
+      if (etendu) {
+        panneau.style.maxHeight = null;
+      } else {
+        panneau.style.maxHeight = panneau.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
